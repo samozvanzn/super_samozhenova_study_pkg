@@ -5,13 +5,9 @@ from std_msgs.msg import Int32
 
 
 class OverflowListener(Node):
-
     def __init__(self):
         super().__init__('overflow_listener')
-
-        self.subscription = self.create_subscription(
-            Int32, 'overflow', self.callback, 10
-        )
+        self.subscription = self.create_subscription(Int32, 'overflow', self.callback, 10)
 
     def callback(self, msg):
         self.get_logger().warn(
@@ -22,14 +18,9 @@ class OverflowListener(Node):
 def main(args=None):
     rclpy.init(args=args)
     node = OverflowListener()
-
-    try:
-        rclpy.spin(node)
-    except KeyboardInterrupt:
-        pass
-    finally:
-        node.destroy_node()
-        rclpy.try_shutdown()
+    rclpy.spin(node)
+    node.destroy_node()
+    rclpy.shutdown()
 
 
 if __name__ == '__main__':
