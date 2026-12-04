@@ -20,6 +20,8 @@ setup(
     entry_points={
         'console_scripts': [
             'time_printer = super_samozhenova_study_pkg.time_printer:main',
+            'even_number_publisher = super_samozhenova_study_pkg.even_number_publisher:main',
+            'overflow_listener = super_samozhenova_study_pkg.overflow_listener:main',
         ],
     },
 )
