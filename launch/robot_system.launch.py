@@ -1,15 +1,46 @@
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
-from launch.substitutions import LaunchConfiguration
+from launch.substitutions import LaunchConfiguration, PythonExpression
 from launch_ros.actions import Node
 
 
 def generate_launch_description():
+
+    mode = LaunchConfiguration('mode')
+
     return LaunchDescription([
 
-        DeclareLaunchArgument('publish_frequency', default_value='8.0'),
-        DeclareLaunchArgument('overflow_threshold', default_value='80'),
-        DeclareLaunchArgument('topic_name', default_value='even_numbers'),
+        DeclareLaunchArgument(
+            'mode',
+            default_value='default',
+            choices=['default', 'fast', 'slow']
+        ),
+
+        DeclareLaunchArgument(
+            'publish_frequency',
+            default_value=PythonExpression([
+                "20.0 if '", mode, "' == 'fast' else 5.0 if '",
+                mode, "' == 'slow' else 8.0"
+            ])
+        ),
+
+        DeclareLaunchArgument(
+            'overflow_threshold',
+            default_value=PythonExpression([
+                "50 if '", mode, "' == 'fast' else 150 if '",
+                mode, "' == 'slow' else 80"
+            ])
+        ),
+
+        DeclareLaunchArgument(
+            'topic_name',
+            default_value=PythonExpression([
+                "'/even_numbers_fast' if '", mode,
+                "' == 'fast' else '/even_numbers_slow' if '",
+                mode, "' == 'slow' else 'even_numbers'"
+            ])
+        ),
+
         DeclareLaunchArgument('overflow_topic', default_value='overflow'),
         DeclareLaunchArgument('publisher_name', default_value='even_pub'),
         DeclareLaunchArgument('listener_name', default_value='overflow_listener'),
